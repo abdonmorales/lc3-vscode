@@ -18,9 +18,10 @@ import { isNewer, shouldCheckToday, recordCheckDate } from "./updateCheckerUtils
 //        "url": "https://www.cs.utexas.edu/~abdonm/lc3-extension.html"
 //      }
 //
-//  Throttled to one check per calendar day, fails silently on network
-//  error. Exactly the same UX as the public version — only the source
-//  of truth changes.
+//  Throttled to one successful check per local calendar day; fails
+//  silently on network error and retries on the next activation.
+//  Exactly the same UX as the public version — only the source of
+//  truth changes.
 // ═══════════════════════════════════════════════════════════════════
 
 const MANIFEST_URL = "https://www.cs.utexas.edu/~abdonm/lc3-extension.json";
@@ -60,14 +61,16 @@ export async function fetchLatestVersion(): Promise<string | null> {
  */
 export async function checkForUpdates(context: vscode.ExtensionContext): Promise<void> {
     if (!shouldCheckToday(context.globalState)) return;
-    await recordCheckDate(context.globalState);
 
     const ext = vscode.extensions.getExtension(EXTENSION_ID);
     if (!ext) return;
     const current: string = ext.packageJSON.version;
 
     const latest = await fetchLatestVersion();
+    // Only a successful check counts for the day, so a student who starts
+    // offline is checked again on the next activation, not tomorrow.
     if (!latest) return;
+    await recordCheckDate(context.globalState);
 
     if (isNewer(current, latest)) {
         const choice = await vscode.window.showInformationMessage(

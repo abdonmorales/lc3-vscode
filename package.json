@@ -2,10 +2,10 @@
   "name": "lc3-assembly-ut",
   "displayName": "LC-3 Assembly (UT Austin · ECE 306)",
   "description": "UT Austin internal build of the LC-3 assembly extension for ECE 306. Adds course-specific lab templates, textbook snippets, device-register helpers, sign-extension visualization, lc3tools tasks, and instructor tooling. Distributed via https://www.cs.utexas.edu/~abdonm/lc3-extension.html.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "ece306",
   "engines": {
-    "vscode": "^1.75.0"
+    "vscode": "^1.82.0"
   },
   "categories": [
     "Programming Languages",
@@ -181,11 +181,15 @@
     "test": "TS_NODE_PROJECT=tsconfig.test.json mocha --require ts-node/register 'src/test/**/*.test.ts'"
   },
   "devDependencies": {
-    "@types/mocha": "^10.0.0",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^18.0.0",
-    "@types/vscode": "^1.75.0",
-    "mocha": "^10.0.0",
+    "@types/vscode": "~1.82.0",
+    "mocha": "^12.0.3",
     "ts-node": "^10.9.0",
     "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "glob": "^15.0.5",
+    "minimatch": "^11.0.13"
   }
 }

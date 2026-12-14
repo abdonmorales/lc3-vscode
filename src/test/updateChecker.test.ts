@@ -1,5 +1,5 @@
 import * as assert from "assert";
-import { isNewer, shouldCheckToday, recordCheckDate, StateStore } from "../updateCheckerUtils";
+import { isNewer, shouldCheckToday, recordCheckDate, localDateString, StateStore } from "../updateCheckerUtils";
 
 // ── Minimal stub satisfying the StateStore interface ─────────────────────────
 function makeStore(stored: Record<string, string> = {}): StateStore {
@@ -94,11 +94,23 @@ describe("shouldCheckToday", () => {
 
 // ── recordCheckDate ───────────────────────────────────────────────────────────
 describe("recordCheckDate", () => {
-    it("stores today's date in ISO format YYYY-MM-DD", async () => {
+    it("stores today's local date in the format YYYY-MM-DD", async () => {
         const store = makeStore();
         await recordCheckDate(store);
         const stored = store.get("lc3.updateChecker.lastCheckDate", "");
-        const today = new Date().toISOString().slice(0, 10);
+        const today = localDateString();
         assert.strictEqual(stored, today);
+    });
+});
+
+// ── localDateString ──────────────────────────────────────────────────────────
+describe("localDateString", () => {
+    it("formats the local calendar date with zero padding", () => {
+        assert.strictEqual(localDateString(new Date(2026, 0, 5, 12)), "2026-01-05");
+    });
+
+    it("uses the local date, not UTC, late in the evening", () => {
+        // 11:30 pm local is still the same local day whatever the offset.
+        assert.strictEqual(localDateString(new Date(2026, 11, 14, 23, 30)), "2026-12-14");
     });
 });

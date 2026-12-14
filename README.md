@@ -6,7 +6,8 @@ files.
 
 This is the UT Austin build of the extension. Install and update it from the
 [course page](https://www.cs.utexas.edu/~abdonm/lc3-extension.html). It can be
-installed next to the public "LC-3 Assembly" extension.
+installed next to the public "LC-3 Assembly" extension. It needs VS Code 1.82 or
+newer.
 
 ## What you get
 

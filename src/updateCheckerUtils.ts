@@ -42,19 +42,26 @@ export function isNewer(current: string, latest: string): boolean {
 }
 
 /**
+ * The local calendar date as "YYYY-MM-DD". Local rather than UTC so the
+ * "day" rolls over at the student's midnight, not 6-7 pm in Austin.
+ */
+export function localDateString(d: Date = new Date()): string {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/**
  * Returns true if we haven't checked today yet.
  * Throttles to one check per calendar day to avoid hammering the API.
  */
 export function shouldCheckToday(store: StateStore): boolean {
-    const today = new Date().toISOString().slice(0, 10); // "YYYY-MM-DD"
     const last = store.get(LAST_CHECK_KEY, "");
-    return last !== today;
+    return last !== localDateString();
 }
 
 /**
  * Record that we checked today so we don't re-check until tomorrow.
  */
 export function recordCheckDate(store: StateStore): PromiseLike<void> {
-    const today = new Date().toISOString().slice(0, 10);
-    return store.update(LAST_CHECK_KEY, today);
+    return store.update(LAST_CHECK_KEY, localDateString());
 }
